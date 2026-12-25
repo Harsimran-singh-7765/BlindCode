@@ -487,3 +487,79 @@
     transform: translateY(0);
   }
 }
+
+/* === Matte Black & White Monochrome Override === */
+.ud-root {
+  background: #0a0a0a !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+.ud-grid-bg,
+.ud-glow {
+  display: none !important;
+}
+.ud-logo-icon {
+  color: #ffffff !important;
+}
+.ud-logo-text {
+  font-family: 'Inter', sans-serif !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+}
+.ud-card {
+  background: #141414 !important;
+  border: 1px solid #262626 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.ud-card-eyebrow {
+  color: #8a8a8a !important;
+  letter-spacing: 0.14em !important;
+}
+.ud-card-title {
+  font-family: 'Inter', sans-serif !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+}
+.ud-card-sub {
+  color: #8a8a8a !important;
+}
+.ud-name-input,
+.ud-code-input {
+  background: #0a0a0a !important;
+  border: 1px solid #262626 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.ud-name-input:focus,
+.ud-code-input:focus {
+  border-color: #ffffff !important;
+  outline: none !important;
+}
+.ud-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+}
+.ud-btn:hover:not(:disabled) {
+  background: #e5e5e5 !important;
+}
+.ud-btn-disabled,
+.ud-btn:disabled {
+  background: #1f1f1f !important;
+  border-color: #262626 !important;
+  color: #666666 !important;
+}
+.ud-back-btn {
+  color: #8a8a8a !important;
+}
+.ud-back-btn:hover {
+  color: #ffffff !important;
+}
+.ud-error {
+  color: #ffffff !important;
+  background: #1f1f1f !important;
+  border: 1px solid #404040 !important;
+}
