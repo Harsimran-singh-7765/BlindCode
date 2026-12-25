@@ -46,7 +46,7 @@ jobs:
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: "${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}"
 
       - name: Install Linux system dependencies
         if: matrix.platform == 'ubuntu-22.04'
@@ -67,8 +67,8 @@ jobs:
           VITE_TAURI_CODE_EXEC_URL: ${{ secrets.VITE_TAURI_CODE_EXEC_URL || 'http://15.207.71.163:8080/api/v2/execute' }}
         with:
           projectPath: apps/desktop
-          tagName: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
-          releaseName: 'BlindCode Arena ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}'
+          tagName: "${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}"
+          releaseName: "BlindCode Arena ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}"
           releaseBody: 'Automated C & C++ desktop installers (Windows .msi/.exe, Linux .AppImage/.deb, macOS .dmg).'
           releaseDraft: true
           prerelease: false
