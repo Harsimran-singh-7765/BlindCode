@@ -337,8 +337,8 @@ router.post('/participants/:participantId/submit', async (req: express.Request<{
     const update: Record<string, any> = {
       $set: { 'participants.$.status': passed ? 'submitted' : 'coding', 'participants.$.lastActive': new Date(), ...(passed ? { 'participants.$.lastSubmitTime': new Date() } : {}) },
       $inc: { 'participants.$.score': scoreDelta, ...(!passed ? { 'participants.$.wrongSubmissions': 1 } : {}) },
-      $max: { 'participants.$.problemStats.$[stat].reveals': newPeeks },
     };
+    if (stat) update.$max = { 'participants.$.problemStats.$[stat].reveals': newPeeks };
     if (newlySolved) update.$addToSet = { 'participants.$.solvedProblemIds': targetId };
     if (!stat) update.$push = { 'participants.$.problemStats': { problemId: targetId, reveals: newPeeks, wrongSubmissions: passed ? 0 : 1 } };
     else if (!passed) update.$inc['participants.$.problemStats.$[stat].wrongSubmissions'] = 1;
