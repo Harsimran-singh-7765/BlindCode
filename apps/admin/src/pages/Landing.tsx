@@ -252,7 +252,7 @@ export default function Landing() {
             <span className="lp-mark">BC</span>
             <span className="lp-footer-muted">BlindCode Arena</span>
           </div>
-          <div className="lp-footer-muted">Monochrome Edition · Built for focused engineering</div>
+          <div className="lp-footer-muted">© 2026 BlindCode Arena</div>
         </div>
       </footer>
     </div>
