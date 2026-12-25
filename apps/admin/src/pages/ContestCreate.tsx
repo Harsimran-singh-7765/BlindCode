@@ -29,6 +29,7 @@ export default function ContestCreate() {
   const [step, setStep] = useState<Step>(1)
   const [name, setName] = useState('')
   const [duration, setDuration] = useState(60)
+  const [blurEnabled, setBlurEnabled] = useState(true)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [searchQuery, setSearchQuery] = useState('')
   const [filterDiff, setFilterDiff] = useState<string>('All')
@@ -69,7 +70,8 @@ export default function ContestCreate() {
       const contest = await apiCreateContest({
         name,
         duration,
-        problemIds: selectedIds
+        problemIds: selectedIds,
+        blurEnabled
       })
       navigate(`/contest/lobby/${contest.contestCode}`, {
         state: {
@@ -158,6 +160,64 @@ export default function ContestCreate() {
               <div className="cc-slider-labels">
                 <span>15 min</span><span>180 min</span>
               </div>
+            </div>
+
+            <div className="cc-field">
+              <label className="cc-label">Editor Mode</label>
+              <button
+                type="button"
+                onClick={() => setBlurEnabled(v => !v)}
+                aria-pressed={blurEnabled}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 16,
+                  padding: '14px 16px',
+                  background: '#0a0a0a',
+                  border: `1px solid ${blurEnabled ? '#ffffff' : '#262626'}`,
+                  borderRadius: 10,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'border-color 0.15s ease'
+                }}
+              >
+                <div>
+                  <div style={{ color: '#ffffff', fontSize: 14, fontWeight: 600, marginBottom: 4 }}>
+                    Progressive Blur — {blurEnabled ? 'ON (Blind Mode)' : 'OFF (Normal Mode)'}
+                  </div>
+                  <div style={{ color: '#8a8a8a', fontSize: 12, lineHeight: 1.5 }}>
+                    {blurEnabled
+                      ? 'Code lines blur away from cursor. Participants spend -5 pts for temporary reveals.'
+                      : 'Standard coding platform. Full code visibility with Reveal penalties disabled.'}
+                  </div>
+                </div>
+                <span
+                  style={{
+                    width: 44,
+                    height: 24,
+                    borderRadius: 999,
+                    background: blurEnabled ? '#ffffff' : '#262626',
+                    position: 'relative',
+                    flexShrink: 0,
+                    transition: 'background 0.15s ease'
+                  }}
+                >
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: 3,
+                      left: blurEnabled ? 23 : 3,
+                      width: 18,
+                      height: 18,
+                      borderRadius: '50%',
+                      background: blurEnabled ? '#000000' : '#8a8a8a',
+                      transition: 'left 0.15s ease'
+                    }}
+                  />
+                </span>
+              </button>
             </div>
 
             <div className="cc-actions">

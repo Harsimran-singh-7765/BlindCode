@@ -40,6 +40,7 @@ const contestSchema = new mongoose.Schema({
   duration: { type: Number, required: true },
   problemIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Problem' }],
   participants: [participantSchema],
+  blurEnabled: { type: Boolean, default: true },
 
   status: {
     type: String,

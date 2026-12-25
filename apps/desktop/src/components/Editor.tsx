@@ -6,6 +6,7 @@ interface EditorProps {
     code: string;
     onCodeChange: (code: string) => void;
     isBlurred: boolean;
+    blurEnabled?: boolean;
     onRun: () => void;
     onSubmit: () => void;
     onRevealFull: () => void; // <--- ADD THIS LINE (Handle 5 point deduction in parent)
@@ -28,6 +29,7 @@ export default function Editor({
     code,
     onCodeChange,
     isBlurred,
+    blurEnabled = true,
     onRun,
     onSubmit,
     onRevealFull, // Destructure here
@@ -159,18 +161,20 @@ export default function Editor({
                         </div>
                     )}
 
-                    {/* Reveal Button — Monochrome */}
-                    <button
-                        onClick={handleRevealClick}
-                        disabled={isTempRevealed}
-                        className={`flex items-center gap-2.5 px-5 py-2.5 rounded-lg border transition-colors text-sm font-medium ${isTempRevealed
-                            ? "bg-[#141414] border-[#262626] text-[#8a8a8a] cursor-not-allowed"
-                            : "bg-[#141414] border-[#262626] hover:border-white text-white cursor-pointer"
-                            }`}
-                    >
-                        {isTempRevealed ? <Unlock size={16} /> : <Eye size={16} />}
-                        <span>{isTempRevealed ? `Revealed (${revealTimeLeft}s)` : "Reveal (-5 Pts)"}</span>
-                    </button>
+                    {/* Reveal Button — Only visible when Progressive Blur is ON */}
+                    {blurEnabled && (
+                        <button
+                            onClick={handleRevealClick}
+                            disabled={isTempRevealed}
+                            className={`flex items-center gap-2.5 px-5 py-2.5 rounded-lg border transition-colors text-sm font-medium ${isTempRevealed
+                                ? "bg-[#141414] border-[#262626] text-[#8a8a8a] cursor-not-allowed"
+                                : "bg-[#141414] border-[#262626] hover:border-white text-white cursor-pointer"
+                                }`}
+                        >
+                            {isTempRevealed ? <Unlock size={16} /> : <Eye size={16} />}
+                            <span>{isTempRevealed ? `Revealed (${revealTimeLeft}s)` : "Reveal (-5 Pts)"}</span>
+                        </button>
+                    )}
 
                     <button
                         onClick={onRun}

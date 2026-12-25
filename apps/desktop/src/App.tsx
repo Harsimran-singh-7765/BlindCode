@@ -179,10 +179,11 @@ function ContestApp({
     unlockCode: string;
     setUnlockCode: (v: string) => void;
 }) {
+    const blurEnabled = contestInfo.blurEnabled !== false;
     const [teamName] = useState(joinedTeamName);
     const [_password] = useState(joinedPassword);
     const [code, setCode] = useState("");
-    const [isBlurred, setIsBlurred] = useState(true);
+    const [isBlurred, setIsBlurred] = useState(blurEnabled);
     const [logs, setLogs] = useState<string[]>([]);
 
     const maxProblems = contestInfo.problemIds?.length || 1;
@@ -414,8 +415,8 @@ function ContestApp({
                 setVisionTimeLeft((prev) => {
                     const newTime = Math.max(0, prev - 0.1);
                     if (newTime === 0) {
-                        setIsBlurred(true);
-                        sabotageCode();
+                        setIsBlurred(blurEnabled);
+                        if (blurEnabled) sabotageCode();
                     }
                     return newTime;
                 });
@@ -683,7 +684,7 @@ function ContestApp({
         const nextChallenge = problems[currentLevel];
         setCode(nextChallenge?.starterCode[language] ?? "");
         setPeekCount(0);
-        setIsBlurred(true);
+        setIsBlurred(blurEnabled);
         setLevelStartTime(Date.now());
         setActiveSidebarTab("description");
         setSubmissionData({ status: "idle", message: "" });
@@ -947,7 +948,8 @@ function ContestApp({
                         <Editor
                             code={code}
                             onCodeChange={handleCodeChange}
-                            isBlurred={isBlurred}
+                            isBlurred={blurEnabled && isBlurred}
+                            blurEnabled={blurEnabled}
                             onRun={handleRun}
                             onSubmit={handleSubmit}
                             onVision={handleVision}

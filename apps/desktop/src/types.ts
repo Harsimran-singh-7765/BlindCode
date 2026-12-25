@@ -24,5 +24,6 @@ export interface ContestInfo {
     status: ContestStatus;
     startedAt?: string;
     intendedEndTime?: string;
+    blurEnabled?: boolean;
     problemIds: { _id: string; title: string; difficulty: string }[];
 }

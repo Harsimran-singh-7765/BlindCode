@@ -39,6 +39,7 @@ export const apiCreateContest = async (body: {
   name: string
   duration: number
   problemIds: string[]
+  blurEnabled?: boolean
 }) => {
   const res = await fetch(`${API_URL}/contests`, {
     method: 'POST',

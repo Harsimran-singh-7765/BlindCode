@@ -15,6 +15,7 @@ export const apiGetContestByCode = async (contestCode: string) => {
     name: string
     duration: number
     status: 'draft' | 'running' | 'paused' | 'ended'
+    blurEnabled?: boolean
     problemIds: { _id: string; title: string; difficulty: string }[]
   }
 }

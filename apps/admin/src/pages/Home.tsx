@@ -12,6 +12,7 @@ interface Contest {
   name: string
   status: ContestStatusEnum
   duration: number
+  blurEnabled?: boolean
   createdAt: string
   problemIds: any[]
 }
@@ -153,6 +154,7 @@ export default function Home() {
                     <div className="contest-card-meta">
                       <span className="meta-item">⏱ {contest.duration} min</span>
                       <span className="meta-item">⊞ {contest.problemIds?.length ?? 0} problems</span>
+                      <span className="meta-item">{contest.blurEnabled === false ? 'NORMAL MODE' : 'BLIND MODE'}</span>
                       <button
                         className={`meta-item contest-code-btn ${copiedId === contest.contestCode ? 'code-copied' : ''}`}
                         onClick={e => handleCopyCode(e, contest.contestCode)}
