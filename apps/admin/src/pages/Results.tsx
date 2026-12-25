@@ -89,7 +89,7 @@ export default function Results() {
 
       <div className="results-container">
         <div className="results-header">
-          <button className="back-btn" onClick={() => navigate('/')}>← Home</button>
+          <button className="back-btn" onClick={() => navigate('/home')}>← Home</button>
           <div className="results-logo-wrap">
             <div className="results-logo-mark">BC</div>
             <div>

@@ -22,7 +22,7 @@ export default function Login() {
     try {
       const data = await apiLogin(username, password)
       localStorage.setItem('bc_admin_token', data.token)
-      navigate('/')
+      navigate('/home')
     } catch (err: any) {
       setError(err.message || 'Invalid username or password')
     } finally {
@@ -118,7 +118,13 @@ export default function Login() {
         </div>
 
         <div className="login-footer">
-          BlindCode Arena · Admin Only
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            style={{ background: 'none', border: 'none', color: '#8a8a8a', cursor: 'pointer', fontSize: 12 }}
+          >
+            ← Back to Overview
+          </button>
         </div>
       </div>
     </div>

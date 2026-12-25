@@ -234,7 +234,7 @@ export default function ContestLobby() {
     <div className="lobby-page">
       <header className="lobby-header">
         <div className="lobby-header-left">
-          <button className="lobby-back-btn" onClick={() => navigate('/')}>← Home</button>
+          <button className="lobby-back-btn" onClick={() => navigate('/home')}>← Home</button>
           <div className="lobby-logo-mark">BC</div>
           <div>
             <div className="lobby-logo-title">{contest.name || 'Loading...'}</div>

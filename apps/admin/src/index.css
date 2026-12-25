@@ -1,81 +1,211 @@
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+:root {
+  --mono-bg: #0a0a0a;
+  --mono-card: #141414;
+  --mono-elev: #1a1a1a;
+  --mono-border: #262626;
+  --mono-border-strong: #404040;
+  --mono-text: #ffffff;
+  --mono-muted: #8a8a8a;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--mono-bg);
+  color: var(--mono-text);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Global Matte Monochrome Harmonization across all Admin Pages */
+.login-page,
+.home,
+.home.dark,
+.home.light,
+.dashboard,
+.problems-page,
+.cc-page,
+.lobby-page,
+.results-page,
+.app,
+.app.dark,
+.app.light {
+  --bg: #0a0a0a !important;
+  --bg2: #141414 !important;
+  --bg-2: #141414 !important;
+  --bg3: #1a1a1a !important;
+  --bg-3: #1a1a1a !important;
+  --border: #262626 !important;
+  --text: #ffffff !important;
+  --text2: #8a8a8a !important;
+  --text-2: #8a8a8a !important;
+  --text3: #666666 !important;
+  --text-3: #666666 !important;
+  --accent: #ffffff !important;
+  --accent2: #d4d4d4 !important;
+  --accent-dim: #1a1a1a !important;
+  --glow: transparent !important;
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Remove glowy backgrounds & shadows globally */
+.login-bg::after,
+.grid-overlay,
+.problems-grid,
+.cc-grid,
+.lobby-grid,
+.results-grid {
+  background-image: none !important;
+  background: transparent !important;
+}
+
+.login-card,
+.stat-card,
+.contest-card,
+.control-card,
+.table-wrap,
+.cc-card,
+.lobby-card,
+.problem-row,
+.detail-card,
+.form-card,
+.results-table-wrap,
+.modal {
+  background: #141414 !important;
+  border: 1px solid #262626 !important;
+  box-shadow: none !important;
+}
+
+/* Brand & Logo Marks — Crisp White on Black */
+.login-logo-mark,
+.logo-mark,
+.cc-logo-mark,
+.lobby-logo-mark,
+.problems-logo-mark,
+.results-logo-mark {
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 700 !important;
+}
+
+/* Primary CTAs — High-Contrast Solid White / Black */
+.login-btn,
+.btn-primary,
+.add-problem-btn,
+.btn-start,
+.cc-create-btn,
+.cc-next-btn,
+.lobby-start-btn,
+.save-btn,
+.export-btn,
+.new-contest-btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: none !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+}
+.login-btn:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.add-problem-btn:hover:not(:disabled),
+.btn-start:hover:not(:disabled),
+.save-btn:hover:not(:disabled) {
+  background: #e5e5e5 !important;
+  border-color: #e5e5e5 !important;
+}
+
+/* Secondary & Ghost Buttons */
+.btn-secondary,
+.logout-btn,
+.back-btn,
+.cc-back-btn,
+.lobby-back-btn,
+.theme-toggle,
+.cancel-btn {
+  background: #141414 !important;
+  color: #ffffff !important;
+  border: 1px solid #262626 !important;
+  box-shadow: none !important;
+}
+.btn-secondary:hover,
+.logout-btn:hover,
+.back-btn:hover,
+.theme-toggle:hover {
+  border-color: #525252 !important;
+  color: #ffffff !important;
+}
+
+/* Headers & Dividers */
+.home-header,
+.header,
+.nav {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid #262626 !important;
+}
+
+/* Inputs */
+input, textarea, select {
+  background-color: #0a0a0a !important;
+  border: 1px solid #262626 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #ffffff !important;
+  outline: none !important;
+}
+
+/* Typography Hierarchy */
+.home-title,
+.login-card-title,
+.section-title,
+.problems-title,
+.results-title {
+  color: #ffffff !important;
+  letter-spacing: -0.03em !important;
+  font-family: var(--font-sans) !important;
+}
+.home-subtitle,
+.login-card-sub,
+.section-sub,
+.problems-sub,
+.results-sub {
+  color: #8a8a8a !important;
+}
+
+/* Status pills — monochrome clean contrast */
+.admin-badge,
+.count-badge,
+.contest-badge,
+.status-tag {
+  background: #141414 !important;
+  border: 1px solid #262626 !important;
+  color: #e5e5e5 !important;
+  box-shadow: none !important;
+}
+.contest-running,
+.status-submitted {
+  border-color: #ffffff !important;
+  color: #ffffff !important;
 }

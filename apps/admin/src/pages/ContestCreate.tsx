@@ -91,7 +91,7 @@ export default function ContestCreate() {
     <div className="cc-page">
       <header className="cc-header">
         <div className="cc-header-left">
-          <button className="cc-back-btn" onClick={() => step === 1 ? navigate('/') : setStep(1)}>
+          <button className="cc-back-btn" onClick={() => step === 1 ? navigate('/home') : setStep(1)}>
             ← {step === 1 ? 'Home' : 'Back'}
           </button>
           <div className="cc-logo-mark">BC</div>
