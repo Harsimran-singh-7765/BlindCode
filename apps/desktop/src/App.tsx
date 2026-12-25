@@ -507,7 +507,7 @@ function ContestApp({
     const handleLanguageChange = (newLang: string) => {
         setLanguage(newLang);
         setCode(currentChallenge.starterCode[newLang] || "");
-        addLog(`🔄 Switched to ${newLang === "cpp" ? "C++" : newLang === "python" ? "Python" : "JavaScript"}`);
+        addLog(`🔄 Switched to ${newLang === "cpp" ? "C++" : "C"}`);
     };
 
     // const _calculateScore = (timeTaken: number, peeks: number, difficulty: string) => {

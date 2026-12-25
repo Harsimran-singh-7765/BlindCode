@@ -24,14 +24,20 @@ export async function compileCode(code: string, language: string, input: string 
     }
 
     const versionMap: Record<string, string> = {
+        "c": "10.2.0",
         "c++": "10.2.0",
-        "cpp": "10.2.0",
-        "python": "3.12.0",
-        "java": "15.0.2"
+        "cpp": "10.2.0"
     };
 
-    const pistonLang = language === "cpp" ? "c++" : language;
-    const version = versionMap[pistonLang] || "1.0.0";
+    const pistonLang = language === "cpp" ? "c++" : language.toLowerCase();
+    const version = versionMap[pistonLang];
+    if (!version) {
+        return {
+            output: "",
+            hasError: true,
+            error: `Unsupported language "${language}". Only C and C++ are enabled.`
+        };
+    }
 
     try {
         const response = await http.fetch<any>(CODE_EXEC_URL, {

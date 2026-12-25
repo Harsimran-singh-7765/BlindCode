@@ -107,8 +107,7 @@ export default function CodeWorkspace({
 
     // Format the language id for monaco based on extension
     const getMonacoLang = (ext: string) => {
-        if (ext === ".py") return "python";
-        if (ext === ".js") return "javascript";
+        if (ext === ".c") return "c";
         return "cpp";
     };
 

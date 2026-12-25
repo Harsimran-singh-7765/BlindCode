@@ -20,9 +20,8 @@ interface EditorProps {
 }
 
 const LANGUAGES = [
-    { id: "cpp", name: "C++", icon: "⚡", extension: ".cpp" },
-    { id: "python", name: "Python", icon: "🐍", extension: ".py" },
-    { id: "java", name: "Java", icon: "☕", extension: ".java" },
+    { id: "c", name: "C", icon: "C", extension: ".c" },
+    { id: "cpp", name: "C++", icon: "C++", extension: ".cpp" },
 ];
 
 export default function Editor({
@@ -152,48 +151,48 @@ export default function Editor({
                         <div className="flex items-center gap-4 px-5 py-3 bg-[#1e1e1e] rounded-xl">
                             <div className="w-28 h-2.5 bg-[#3c3c3c] rounded-full overflow-hidden">
                                 <div
-                                    className="h-full bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 transition-all duration-100"
+                                    className="h-full bg-white transition-all duration-100"
                                     style={{ width: `${(visionTimeLeft / 5) * 100}%` }}
                                 />
                             </div>
-                            <span className="text-yellow-400 text-base font-mono font-bold">{visionTimeLeft.toFixed(1)}s</span>
+                            <span className="text-white text-base font-mono font-bold">{visionTimeLeft.toFixed(1)}s</span>
                         </div>
                     )}
 
-                    {/* NEW REVEAL BUTTON */}
+                    {/* Reveal Button — Monochrome */}
                     <button
                         onClick={handleRevealClick}
                         disabled={isTempRevealed}
-                        className={`flex items-center gap-3 px-6 py-3 rounded-xl transition-all duration-300 text-base font-semibold shadow-lg ${isTempRevealed
-                            ? "bg-[#3c3c3c] text-yellow-400 cursor-not-allowed"
-                            : "bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white hover:scale-105 shadow-red-500/25"
+                        className={`flex items-center gap-2.5 px-5 py-2.5 rounded-lg border transition-colors text-sm font-medium ${isTempRevealed
+                            ? "bg-[#141414] border-[#262626] text-[#8a8a8a] cursor-not-allowed"
+                            : "bg-[#141414] border-[#262626] hover:border-white text-white cursor-pointer"
                             }`}
                     >
-                        {isTempRevealed ? <Unlock size={20} /> : <Eye size={20} />}
+                        {isTempRevealed ? <Unlock size={16} /> : <Eye size={16} />}
                         <span>{isTempRevealed ? `Revealed (${revealTimeLeft}s)` : "Reveal (-5 Pts)"}</span>
                     </button>
 
                     <button
                         onClick={onRun}
                         disabled={isCompiling}
-                        className={`flex items-center gap-3 px-6 py-3 rounded-xl transition-all duration-300 text-base font-semibold ${isCompiling
-                            ? "bg-[#3c3c3c] text-[#858585] cursor-not-allowed"
-                            : "bg-[#2d2d2d] hover:bg-[#3d3d3d] border border-[#4c4c4c] text-white hover:scale-105"
+                        className={`flex items-center gap-2.5 px-5 py-2.5 rounded-lg border transition-colors text-sm font-medium ${isCompiling
+                            ? "bg-[#141414] border-[#262626] text-[#8a8a8a] cursor-not-allowed"
+                            : "bg-[#141414] border-[#262626] hover:border-white text-white cursor-pointer"
                             }`}
                     >
-                        <Play size={20} fill="currentColor" className={isCompiling ? "opacity-50" : "text-green-400"} />
+                        <Play size={16} fill="currentColor" />
                         <span>{isCompiling ? "Running..." : "Run Code"}</span>
                     </button>
 
                     <button
                         onClick={onSubmit}
                         disabled={isCompiling}
-                        className={`flex items-center gap-3 px-6 py-3 rounded-xl transition-all duration-300 text-base font-semibold shadow-lg ${isCompiling
-                            ? "bg-[#3c3c3c] text-[#858585] cursor-not-allowed"
-                            : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white hover:scale-105 shadow-blue-500/25"
+                        className={`flex items-center gap-2.5 px-5 py-2.5 rounded-lg border transition-colors text-sm font-semibold ${isCompiling
+                            ? "bg-[#262626] border-[#262626] text-[#8a8a8a] cursor-not-allowed"
+                            : "bg-white border-white hover:bg-[#e5e5e5] text-black cursor-pointer"
                             }`}
                     >
-                        <Send size={20} />
+                        <Send size={16} />
                         <span>{isCompiling ? "Evaluating..." : "Submit"}</span>
                     </button>
                 </div>
