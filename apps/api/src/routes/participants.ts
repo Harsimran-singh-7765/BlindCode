@@ -289,28 +289,15 @@ router.post('/participants/:participantId/heartbeat', async (req: express.Reques
   try {
     const { contestId, participantId } = req.params;
     const { status, compiles, wrongSubmissions, reveals, currentProblemId } = req.body;
-
-    const contest = await Contest.findOne({ contestCode: contestId });
-    if (!contest) {
-      res.status(404).json({ message: 'Contest not found' });
-      return;
-    }
-
-    const participant = contest.participants.id(participantId);
-    if (!participant) {
-      res.status(404).json({ message: 'Participant not found' });
-      return;
-    }
-
-    if (status) participant.status = status;
-    if (typeof compiles === 'number') participant.compiles = compiles;
-    if (typeof wrongSubmissions === 'number') participant.wrongSubmissions = wrongSubmissions;
-    if (typeof reveals === 'number') participant.reveals = reveals;
-    if (currentProblemId) participant.currentProblemId = currentProblemId;
-
-    participant.lastActive = new Date();
-
-    await contest.save();
+    const set: Record<string, unknown> = { 'participants.$.lastActive': new Date() };
+    if (status) set['participants.$.status'] = status;
+    if (typeof compiles === 'number') set['participants.$.compiles'] = compiles;
+    if (typeof wrongSubmissions === 'number') set['participants.$.wrongSubmissions'] = wrongSubmissions;
+    if (typeof reveals === 'number') set['participants.$.reveals'] = reveals;
+    if (currentProblemId) set['participants.$.currentProblemId'] = currentProblemId;
+    const result = await Contest.updateOne({ contestCode: contestId, 'participants._id': participantId }, { $set: set });
+    if (!result.matchedCount) return res.status(404).json({ message: 'Contest or participant not found' });
+    try { getIo().to(`admin_${contestId}`).emit('participant_update') } catch {}
     res.json({ success: true });
   } catch (err) {
     console.error(err);
@@ -323,89 +310,48 @@ router.post('/participants/:participantId/heartbeat', async (req: express.Reques
 router.post('/participants/:participantId/submit', async (req: express.Request<{ contestId: string; participantId: string }>, res) => {
   try {
     const { contestId, participantId } = req.params;
-    const { passed, timeTaken, peeks, difficulty, problemId } = req.body;
-
-    const contest = await Contest.findOne({ contestCode: contestId });
+    const { passed, peeks = 0, problemId } = req.body;
+    if (typeof passed !== 'boolean') return res.status(400).json({ message: 'passed must be boolean' });
+    const contest = await Contest.findOne({ contestCode: contestId }, { problemIds: 1 }).lean();
     if (!contest) return res.status(404).json({ message: 'Contest not found' });
+    const participant = await Contest.findOne({ contestCode: contestId, 'participants._id': participantId }, { 'participants.$': 1 }).lean();
+    const current = participant?.participants?.[0] as any;
+    if (!current) return res.status(404).json({ message: 'Participant not found' });
+    const targetId = problemId || current.currentProblemId;
+    if (!targetId) return res.status(400).json({ message: 'No problem context found' });
+    if (!contest.problemIds.some((id: any) => String(id) === String(targetId))) return res.status(400).json({ message: 'Problem is not in this contest' });
 
-    const participant = contest.participants.id(participantId);
-    if (!participant) return res.status(404).json({ message: 'Participant not found' });
-
-    // Ensure we have a valid problem ID
-    const targetProblemId = problemId || participant.currentProblemId;
-    if (!targetProblemId) return res.status(400).json({ message: 'No problem context found' });
-
-    // 1. Problem Stats Track Karo (Penalties ke liye)
-    let pStat = participant.problemStats?.find((ps: any) => ps.problemId.toString() === targetProblemId.toString());
-    if (!pStat) {
-      participant.problemStats.push({ problemId: targetProblemId, reveals: 0, wrongSubmissions: 0 });
-      pStat = participant.problemStats[participant.problemStats.length - 1];
+    // One atomic update scoped to this participant. No stale full-contest document save.
+    const stat = current.problemStats?.find((s: any) => String(s.problemId) === String(targetId));
+    const oldPeeks = stat?.reveals || 0;
+    const newPeeks = Math.max(oldPeeks, Number.isFinite(Number(peeks)) ? Number(peeks) : 0);
+    const revealPenalty = (newPeeks - oldPeeks) * 5;
+    let scoreDelta = -revealPenalty - (passed ? 0 : 15);
+    let newlySolved = false;
+    if (passed && !(current.solvedProblemIds || []).some((id: any) => String(id) === String(targetId))) {
+      const problem = await Problem.findById(targetId, { points: 1, difficulty: 1 }).lean();
+      if (!problem) return res.status(404).json({ message: 'Problem not found' });
+      scoreDelta += problem.points || ({ Easy: 100, Medium: 200, Hard: 300 } as Record<string, number>)[String(problem.difficulty)] || 0;
+      newlySolved = true;
     }
-
-    // Safeguard reveals count
-    if (peeks > pStat.reveals) {
-      pStat.reveals = peeks;
-    }
-
-    // 2. Mark Solved / Update Wrong Submissions
-    if (!passed) {
-      participant.wrongSubmissions += 1;
-      pStat.wrongSubmissions += 1;
-    } else {
-      if (!participant.solvedProblemIds) participant.solvedProblemIds = [];
-      const problemIdStr = targetProblemId.toString();
-      const alreadySolved = participant.solvedProblemIds.some((id: any) => id.toString() === problemIdStr);
-
-      if (!alreadySolved) {
-        participant.solvedProblemIds.push(targetProblemId);
-      }
-    }
-
-    // ✨ THE BULLETPROOF SCORE ENGINE
-    // Har submit par zero se refresh karo taaki koi legacy error na rahe
-    let totalCalculatedScore = 0;
-
-    // A. Har solved problem ke points add karo
-    for (const solvedId of participant.solvedProblemIds) {
-      const prob = await Problem.findById(solvedId);
-      if (prob) {
-        // Model uses 'Easy', 'Medium', 'Hard'. Using fallback math just in case points is missing.
-        const d = String(prob.difficulty);
-        const fallbackPoints = d === 'Easy' ? 100 : d === 'Medium' ? 200 : 300;
-        totalCalculatedScore += (prob.points || fallbackPoints);
-      }
-    }
-
-    // B. Saare problems ki penalties minus karo (Wrong -15, Reveal -5)
-    for (const stat of participant.problemStats) {
-      totalCalculatedScore -= (stat.wrongSubmissions * 15);
-      totalCalculatedScore -= (stat.reveals * 5);
-    }
-
-    // C. Save final data
-    participant.score = Math.max(0, totalCalculatedScore); // Score negative nahi jana chahiye
-    participant.status = passed ? 'submitted' : 'coding';
-    participant.lastActive = new Date();
-    if (passed) participant.lastSubmitTime = new Date();
-
-    contest.markModified('participants');
-    await contest.save();
-
-    // Trigger UI updates
+    const update: Record<string, any> = {
+      $set: { 'participants.$.status': passed ? 'submitted' : 'coding', 'participants.$.lastActive': new Date(), ...(passed ? { 'participants.$.lastSubmitTime': new Date() } : {}) },
+      $inc: { 'participants.$.score': scoreDelta, ...(!passed ? { 'participants.$.wrongSubmissions': 1 } : {}) },
+      $max: { 'participants.$.problemStats.$[stat].reveals': newPeeks },
+    };
+    if (newlySolved) update.$addToSet = { 'participants.$.solvedProblemIds': targetId };
+    if (!stat) update.$push = { 'participants.$.problemStats': { problemId: targetId, reveals: newPeeks, wrongSubmissions: passed ? 0 : 1 } };
+    else if (!passed) update.$inc['participants.$.problemStats.$[stat].wrongSubmissions'] = 1;
+    const options = stat ? { arrayFilters: [{ 'stat.problemId': targetId }], returnDocument: 'after' as const } : { returnDocument: 'after' as const };
+    const updated = await Contest.updateOne({ contestCode: contestId, 'participants._id': participantId }, update, options as any);
+    if (!updated.matchedCount) return res.status(404).json({ message: 'Participant not found' });
+    const fresh = await Contest.findOne({ contestCode: contestId, 'participants._id': participantId }, { 'participants.$.score': 1 }).lean();
+    const score = (fresh?.participants?.[0] as any)?.score || 0;
     try {
-      getIo().to(`admin_${contest.contestCode}`).emit('participant_update');
-      getIo().to(`contest_${contest.contestCode}`).emit('participant_update');
-    } catch (e) { }
-
-    // 3. Response Dailog
-    // Hum Frontend ko updated 'score' bhej rahe hain taaki wo local setScore(res.score) kar sake.
-    // Isse inconsistency 0% ho jayegi.
-    res.json({
-      success: true,
-      passed: passed,
-      scoreEarned: participant.score, // Updated Total Score
-      isAccepted: passed
-    });
+      getIo().to(`admin_${contestId}`).emit('participant_update');
+      getIo().to(`contest_${contestId}`).emit('participant_update');
+    } catch {}
+    res.json({ success: true, passed, scoreEarned: Math.max(0, score), isAccepted: passed });
 
   } catch (err) {
     console.error(err);
