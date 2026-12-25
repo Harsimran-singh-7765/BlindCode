@@ -8,7 +8,7 @@ const router = express.Router({ mergeParams: true })
 
 // Local load-simulation hooks. Disabled unless SIMULATOR_KEY is configured.
 // These never accept traffic without the private shared key.
-router.post('/simulation/seed', async (req, res) => {
+router.post('/simulation/seed', async (req: express.Request<ContestParams>, res) => {
   const key = process.env.SIMULATOR_KEY
   if (!key || req.header('x-simulator-key') !== key) return res.status(404).json({ message: 'Not found' })
   try {
@@ -25,7 +25,7 @@ router.post('/simulation/seed', async (req, res) => {
   } catch (error) { console.error(error); res.status(500).json({ message: 'Simulation seed failed' }) }
 })
 
-router.delete('/simulation/seed', async (req, res) => {
+router.delete('/simulation/seed', async (req: express.Request<ContestParams>, res) => {
   const key = process.env.SIMULATOR_KEY
   if (!key || req.header('x-simulator-key') !== key) return res.status(404).json({ message: 'Not found' })
   try {
