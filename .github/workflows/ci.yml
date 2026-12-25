@@ -1,0 +1,96 @@
+name: CI Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-js:
+    name: Build API, Admin & Desktop Frontend
+    runs-on: ubuntu-latest
+    env:
+      VITE_ENV: 'CLOUD'
+      VITE_BACKEND_URL_LOCAL: 'http://localhost:4000'
+      VITE_BACKEND_URL_CLOUD: 'https://blindcode-7tek.onrender.com'
+      VITE_TAURI_ENV: 'CLOUD'
+      VITE_TAURI_BACKEND_URL_LOCAL: 'http://localhost:4000'
+      VITE_TAURI_BACKEND_URL_CLOUD: 'https://blindcode-7tek.onrender.com'
+      VITE_TAURI_CODE_EXEC_URL: 'http://15.207.71.163:8080/api/v2/execute'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.0.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build API
+        run: pnpm --filter api build
+
+      - name: Build Admin
+        run: pnpm --filter admin build
+
+      - name: Build Desktop Frontend
+        run: pnpm --filter desktop build
+
+  check-tauri-rust:
+    name: Check Tauri Rust (Windows)
+    runs-on: windows-latest
+    env:
+      VITE_TAURI_ENV: 'CLOUD'
+      VITE_TAURI_BACKEND_URL_LOCAL: 'http://localhost:4000'
+      VITE_TAURI_BACKEND_URL_CLOUD: 'https://blindcode-7tek.onrender.com'
+      VITE_TAURI_CODE_EXEC_URL: 'http://15.207.71.163:8080/api/v2/execute'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.0.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      # Keep in sync with release.yml and apps/desktop/src-tauri/rust-toolchain.toml
+      - name: Install Rust 1.99.1
+        uses: dtolnay/rust-toolchain@1.99.1
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: 'apps/desktop/src-tauri -> target'
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Desktop Frontend (required for Tauri context)
+        run: pnpm --filter desktop build
+
+      - name: Check Tauri Rust crate
+        run: cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml --locked

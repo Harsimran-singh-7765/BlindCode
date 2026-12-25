@@ -43,8 +43,10 @@ jobs:
           node-version: 20
           cache: 'pnpm'
 
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
+      # Pinned to 1.99.1 to avoid Rust 1.100+ issue #165915: Tauri 1.8.1 pulls in
+      # windows_x86_64_msvc 0.39.0 whose import lib binds WaitOnAddress to vertdll.dll (0xC0000005).
+      - name: Install Rust 1.99.1
+        uses: dtolnay/rust-toolchain@1.99.1
         with:
           targets: "${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}"
 

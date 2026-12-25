@@ -39,24 +39,27 @@ export default function ContestLobby() {
     name: nav?.name || '',
     duration: nav?.duration || 60,
     problems: nav?.problems || [] as string[],
+    unlockCode: ''
   })
   const [participants, setParticipants] = useState<Participant[]>([])
   const [copied, setCopied] = useState(false)
+  const [unlockCopied, setUnlockCopied] = useState(false)
   const [starting, setStarting] = useState(false)
   const [manualError, setManualError] = useState('')
   const [visiblePasswordId, setVisiblePasswordId] = useState<string | null>(null)
 
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  // Fetch contest details if not passed via nav state
+  // Fetch contest details (always fetch so unlockCode is loaded even when navigated from ContestCreate)
   useEffect(() => {
-    if (!nav?.name && contestId) {
+    if (contestId) {
       apiGetContest(contestId).then(data => {
-        setContest({
-          name: data.name,
-          duration: data.duration,
-          problems: data.problemIds?.map((p: any) => p.title || p) || []
-        })
+        setContest(prev => ({
+          name: data.name || prev.name,
+          duration: data.duration || prev.duration,
+          problems: data.problemIds?.map((p: any) => p.title || p) || prev.problems,
+          unlockCode: data.unlockCode || ''
+        }))
       }).catch(console.error)
     }
   }, [contestId])
@@ -95,6 +98,13 @@ export default function ContestLobby() {
     navigator.clipboard.writeText(contestId || '')
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
+  }
+
+  const handleCopyUnlock = () => {
+    if (!contest.unlockCode) return
+    navigator.clipboard.writeText(contest.unlockCode)
+    setUnlockCopied(true)
+    setTimeout(() => setUnlockCopied(false), 2000)
   }
 
   const handleCreateTeam = async () => {
@@ -258,6 +268,23 @@ export default function ContestLobby() {
             </div>
             <button className="lobby-copy-btn" onClick={handleCopy}>
               {copied ? '✓ Copied!' : 'Copy Code'}
+            </button>
+
+            <div className="lobby-divider" />
+
+            <div className="lobby-code-label">Admin Unlock Code</div>
+            <div className="lobby-code" style={{ letterSpacing: '0.28em' }}>
+              {contest.unlockCode || '----'}
+            </div>
+            <div className="lobby-code-sub">
+              Private — use this to unlock a participant device if locked out
+            </div>
+            <button
+              className="lobby-copy-btn"
+              onClick={handleCopyUnlock}
+              disabled={!contest.unlockCode}
+            >
+              {unlockCopied ? '✓ Copied!' : 'Copy Unlock Code'}
             </button>
 
             <div className="lobby-divider" />

@@ -62,6 +62,8 @@ export default function Dashboard() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [timer, setTimer] = useState(0)
   const [intendedEndTime, setIntendedEndTime] = useState<string | null>(null)
+  const [unlockCode, setUnlockCode] = useState('')
+  const [unlockCopied, setUnlockCopied] = useState(false)
   const [ending, setEnding] = useState(false)
   const socketRef = useRef<Socket | null>(null)
 
@@ -95,6 +97,7 @@ export default function Dashboard() {
       setContestState(data.status)
       setContestProblems(data.problemIds || [])
       if (data.intendedEndTime) setIntendedEndTime(data.intendedEndTime)
+      if (data.unlockCode) setUnlockCode(data.unlockCode)
     }).catch(console.error)
   }, [contestId])
 
@@ -451,6 +454,28 @@ export default function Dashboard() {
                 <div className="control-label">Time Remaining</div>
                 <div className="duration-display">{formatTimer(timer)}</div>
                 <div className="dash-timer-sub">Contest duration: {contestDuration} min</div>
+              </div>
+
+              <div className="control-card">
+                <div className="control-label">Admin Unlock Code</div>
+                <div className="duration-display" style={{ letterSpacing: '0.28em' }}>
+                  {unlockCode || '----'}
+                </div>
+                <div className="dash-timer-sub" style={{ marginBottom: 12 }}>
+                  Private — enter on a locked participant device to unlock it
+                </div>
+                <button
+                  className="add-problem-btn"
+                  style={{ width: '100%' }}
+                  disabled={!unlockCode}
+                  onClick={() => {
+                    navigator.clipboard.writeText(unlockCode)
+                    setUnlockCopied(true)
+                    setTimeout(() => setUnlockCopied(false), 2000)
+                  }}
+                >
+                  {unlockCopied ? '✓ Copied!' : 'Copy Unlock Code'}
+                </button>
               </div>
 
               <div className="control-card">

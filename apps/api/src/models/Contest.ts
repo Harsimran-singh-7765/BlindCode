@@ -41,6 +41,7 @@ const contestSchema = new mongoose.Schema({
   problemIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Problem' }],
   participants: [participantSchema],
   blurEnabled: { type: Boolean, default: true },
+  unlockCode: { type: String },
 
   status: {
     type: String,

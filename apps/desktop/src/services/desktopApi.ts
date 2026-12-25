@@ -95,6 +95,21 @@ export const apiGetLeaderboard = async (contestCode: string) => {
   }[]
 }
 
+// ─── Verify admin unlock code ────────────────────────────────────────────────
+
+export const apiVerifyUnlockCode = async (contestCode: string, code: string) => {
+  const res = await fetch(`${API_URL}/contests/code/${contestCode}/verify-unlock`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: code.trim().toUpperCase() })
+  })
+  const data = await res.json()
+  return {
+    valid: res.ok && Boolean(data.valid),
+    message: data.message as string | undefined
+  }
+}
+
 // ─── Fetch a single problem (public, no auth) ─────────────────────────────────
 
 import type { Challenge } from '../data/questions'

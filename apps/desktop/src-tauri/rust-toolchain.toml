@@ -1,0 +1,5 @@
+# Pinned to 1.99.1 to avoid Rust 1.100+ issue #165915 on Windows:
+# Tauri 1.8.1 pulls in windows_x86_64_msvc 0.39.0, whose import library causes
+# std's WaitOnAddress to bind to vertdll.dll and crash with 0xC0000005 on launch.
+[toolchain]
+channel = "1.99.1"

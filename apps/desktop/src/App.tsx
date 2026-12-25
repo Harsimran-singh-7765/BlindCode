@@ -11,7 +11,7 @@ import type { Challenge } from "./data/questions";
 import { io, Socket } from "socket.io-client";
 import { compileCode } from "./services/api";
 import UserDashboard from "./pages/UserDashboard";
-import { apiGetProblem, apiSubmitScore, API_URL, apiGetLeaderboard } from "./services/desktopApi";
+import { apiGetProblem, apiSubmitScore, API_URL, apiGetLeaderboard, apiVerifyUnlockCode } from "./services/desktopApi";
 import { ContestStatus, type ContestInfo } from "./types";
 import "./App.css";
 
@@ -100,30 +100,21 @@ export default function App() {
                         appWindow.setResizable(false);   // Resize button band
                     }}
                 />
-                {/* Cheating Overlay even on dashboard if enabled */}
+                {/* Cheating Overlay shouldn't trap users outside an active contest */}
                 {cheatingDetected && (
                     <div className="fixed inset-0 bg-red-950/95 backdrop-blur-2xl flex items-center justify-center z-[500] p-8">
                         <div className="bg-black border-4 border-red-600 rounded-3xl p-16 text-center max-w-2xl">
                             <h2 className="text-4xl font-black text-white mb-6">DEVICE LOCKED</h2>
-                            <p className="text-red-500 mb-8 font-bold">FOCUS LOST. PLEASE CONTACT ADMIN.</p>
-                            <input
-                                type="password"
-                                placeholder="ADMIN UNLOCK CODE"
-                                value={unlockCode}
-                                onChange={(e) => setUnlockCode(e.target.value)}
-                                className="w-full bg-[#111] border border-red-600 rounded-xl px-6 py-4 text-white text-center mb-4"
-                            />
+                            <p className="text-red-500 mb-8 font-bold">NO ACTIVE CONTEST SESSION.</p>
                             <button
                                 onClick={() => {
-                                    if (unlockCode === "IEEE-ADMIN") {
-                                        setCheatingDetected(false);
-                                        setUnlockCode("");
-                                        appWindow.setFocus();
-                                    }
+                                    setCheatingDetected(false);
+                                    setUnlockCode("");
+                                    appWindow.setFocus();
                                 }}
                                 className="w-full py-4 bg-red-600 text-white rounded-xl font-bold"
                             >
-                                Unlock
+                                Return to Dashboard
                             </button>
                         </div>
                     </div>
@@ -140,7 +131,11 @@ export default function App() {
             participantId={participantId}
             initialScore={initialScore}
             initialSolved={initialSolved}
-            onExit={() => setContestInfo(null)}
+            onExit={() => {
+                setContestInfo(null);
+                setCheatingDetected(false);
+                setUnlockCode("");
+            }}
             cheatingDetected={cheatingDetected}
             setCheatingDetected={setCheatingDetected}
             unlockCode={unlockCode}
@@ -231,6 +226,35 @@ function ContestApp({
     const [submissionData, setSubmissionData] = useState<SubmissionData>({ status: "idle", message: "" });
     const [leaderboardData, setLeaderboardData] = useState<LeaderboardParticipant[]>([]);
     const [contestEnded, setContestEnded] = useState(contestInfo.status === ContestStatus.ENDED);
+    const [unlockError, setUnlockError] = useState("");
+    const [unlockChecking, setUnlockChecking] = useState(false);
+
+    const handleVerifyUnlock = async () => {
+        const cleaned = unlockCode.trim().toUpperCase();
+        if (!cleaned || unlockChecking) return;
+        setUnlockChecking(true);
+        setUnlockError("");
+        try {
+            const res = await apiVerifyUnlockCode(contestInfo.contestCode, cleaned);
+            if (res.valid) {
+                setCheatingDetected(false);
+                setUnlockCode("");
+                setUnlockError("");
+                appWindow.setFocus();
+                appWindow.setFullscreen(true);
+            } else {
+                const msg = res.message || "Incorrect administrative unlock code.";
+                setUnlockError(msg);
+                addLog(`❌ ${msg}`);
+                setUnlockCode("");
+            }
+        } catch (err: any) {
+            setUnlockError("Could not verify unlock code. Check connection.");
+            addLog(`❌ Unlock verification failed: ${err?.message || String(err)}`);
+        } finally {
+            setUnlockChecking(false);
+        }
+    };
 
     const addLog = useCallback((message: string) => {
         const timestamp = new Date().toLocaleTimeString();
@@ -798,26 +822,27 @@ function ContestApp({
                         <div className="flex flex-col items-center gap-4">
                             <input
                                 type="password"
-                                placeholder="ADMIN UNLOCK CODE"
+                                placeholder="4-LETTER UNLOCK CODE"
+                                maxLength={4}
                                 value={unlockCode}
-                                onChange={(e) => setUnlockCode(e.target.value)}
-                                className="w-full bg-[#111] border border-red-600/50 rounded-xl px-6 py-4 text-white text-center font-mono text-xl focus:outline-none focus:border-red-600 transition-all placeholder:text-red-900/50"
-                            />
-                            <button
-                                onClick={() => {
-                                    if (unlockCode === "IEEE-ADMIN") {
-                                        setCheatingDetected(false);
-                                        setUnlockCode("");
-                                        appWindow.setFocus();
-                                        appWindow.setFullscreen(true);
-                                    } else if (unlockCode) {
-                                        addLog("❌ Incorrect administrative unlock code.");
-                                        setUnlockCode("");
-                                    }
+                                onChange={(e) => {
+                                    setUnlockCode(e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase());
+                                    setUnlockError("");
                                 }}
-                                className="w-full py-4 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xl uppercase tracking-widest transition-all"
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") handleVerifyUnlock();
+                                }}
+                                className="w-full bg-[#111] border border-red-600/50 rounded-xl px-6 py-4 text-white text-center font-mono text-xl uppercase tracking-[0.4em] focus:outline-none focus:border-red-600 transition-all placeholder:text-red-900/50 placeholder:tracking-normal"
+                            />
+                            {unlockError && (
+                                <p className="text-red-400 text-sm font-mono">{unlockError}</p>
+                            )}
+                            <button
+                                onClick={handleVerifyUnlock}
+                                disabled={unlockChecking || unlockCode.length !== 4}
+                                className="w-full py-4 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-bold text-xl uppercase tracking-widest transition-all"
                             >
-                                Verify Administrator
+                                {unlockChecking ? "Verifying..." : "Verify Administrator"}
                             </button>
                         </div>
                     </div>

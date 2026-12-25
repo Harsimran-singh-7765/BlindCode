@@ -1,4 +1,5 @@
 import express from 'express'
+import crypto from 'crypto'
 import Contest, { ContestStatusEnum } from '../models/Contest'
 import Problem from '../models/Problem'
 import { protect, AuthRequest } from '../middleware/auth'
@@ -12,6 +13,16 @@ const generateContestCode = (): string => {
   return 'BC' + Math.floor(1000 + Math.random() * 9000)
 }
 
+// Generate random 4-letter uppercase unlock code e.g. KMPQ
+const generateUnlockCode = (): string => {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  let code = ''
+  for (let i = 0; i < 4; i++) {
+    code += letters[crypto.randomInt(0, letters.length)]
+  }
+  return code
+}
+
 // ─── Public routes (no auth — for desktop user app) ──────────────────────────
 
 // GET /contests/code/:contestCode — look up contest by code (used by user app)
@@ -19,7 +30,9 @@ router.get('/code/:contestCode', async (req, res) => {
   try {
     const contest = await Contest.findOne({
       contestCode: req.params.contestCode.toUpperCase()
-    }).populate('problemIds', 'title difficulty')
+    })
+      .select('-unlockCode')
+      .populate('problemIds', 'title difficulty')
     if (!contest) {
       res.status(404).json({ message: 'Invalid contest code. Please check and try again.' })
       return
@@ -34,6 +47,35 @@ router.get('/code/:contestCode', async (req, res) => {
   }
 })
 
+// POST /contests/code/:contestCode/verify-unlock — verify admin unlock code from desktop app
+router.post('/code/:contestCode/verify-unlock', async (req, res) => {
+  try {
+    const code = String(req.body?.code || '').trim().toUpperCase()
+    if (!code) {
+      res.status(400).json({ valid: false, message: 'Unlock code is required.' })
+      return
+    }
+    const contest = await Contest.findOne({
+      contestCode: req.params.contestCode.toUpperCase()
+    }).select('unlockCode')
+    if (!contest) {
+      res.status(404).json({ valid: false, message: 'Contest not found.' })
+      return
+    }
+    if (!contest.unlockCode) {
+      contest.unlockCode = generateUnlockCode()
+      await contest.save()
+    }
+    if (contest.unlockCode.toUpperCase() !== code) {
+      res.status(403).json({ valid: false, message: 'Incorrect unlock code.' })
+      return
+    }
+    res.json({ valid: true })
+  } catch {
+    res.status(500).json({ valid: false, message: 'Server error' })
+  }
+})
+
 // ─── Admin protected routes ───────────────────────────────────────────────────
 
 // GET /contests — get all contests for this admin
@@ -42,6 +84,12 @@ router.get('/', protect, async (req: AuthRequest, res) => {
     const contests = await Contest.find({ adminId: req.adminId })
       .populate('problemIds')
       .sort({ createdAt: -1 })
+    for (const contest of contests) {
+      if (!contest.unlockCode) {
+        contest.unlockCode = generateUnlockCode()
+        await contest.save()
+      }
+    }
     res.json(contests)
   } catch {
     res.status(500).json({ message: 'Server error' })
@@ -52,10 +100,12 @@ router.get('/', protect, async (req: AuthRequest, res) => {
 router.post('/', protect, async (req: AuthRequest, res) => {
   try {
     const contestCode = generateContestCode()
+    const unlockCode = generateUnlockCode()
     const contest = await Contest.create({
       ...req.body,
       adminId: req.adminId,
       contestCode,
+      unlockCode,
       status: ContestStatusEnum.draft
     })
     res.status(201).json(contest)
@@ -74,6 +124,10 @@ router.get('/:contestId', protect, async (req: AuthRequest, res) => {
     if (!contest) {
       res.status(404).json({ message: 'Contest not found' })
       return
+    }
+    if (!contest.unlockCode) {
+      contest.unlockCode = generateUnlockCode()
+      await contest.save()
     }
     res.json(contest)
   } catch {
@@ -94,6 +148,9 @@ router.post('/:contestId/start', protect, async (req: AuthRequest, res) => {
     // intendedEndTime = startedAt + duration (in minutes)
     const intendedEndTime = new Date(now.getTime() + contestDoc.duration * 60 * 1000)
 
+    if (!contestDoc.unlockCode) {
+      contestDoc.unlockCode = generateUnlockCode()
+    }
     contestDoc.status = ContestStatusEnum.running
     contestDoc.startedAt = now
     contestDoc.intendedEndTime = intendedEndTime
