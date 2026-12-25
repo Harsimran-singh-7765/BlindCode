@@ -345,7 +345,7 @@ router.post('/participants/:participantId/submit', async (req: express.Request<{
     const options = stat ? { arrayFilters: [{ 'stat.problemId': targetId }], returnDocument: 'after' as const } : { returnDocument: 'after' as const };
     const updated = await Contest.updateOne({ contestCode: contestId, 'participants._id': participantId }, update, options as any);
     if (!updated.matchedCount) return res.status(404).json({ message: 'Participant not found' });
-    const fresh = await Contest.findOne({ contestCode: contestId, 'participants._id': participantId }, { 'participants.$.score': 1 }).lean();
+    const fresh = await Contest.findOne({ contestCode: contestId, 'participants._id': participantId }, { 'participants.$': 1 }).lean();
     const score = (fresh?.participants?.[0] as any)?.score || 0;
     try {
       getIo().to(`admin_${contestId}`).emit('participant_update');
