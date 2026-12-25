@@ -6,6 +6,38 @@ import { getIo } from '../socket'
 
 const router = express.Router({ mergeParams: true })
 
+// Local load-simulation hooks. Disabled unless SIMULATOR_KEY is configured.
+// These never accept traffic without the private shared key.
+router.post('/simulation/seed', async (req, res) => {
+  const key = process.env.SIMULATOR_KEY
+  if (!key || req.header('x-simulator-key') !== key) return res.status(404).json({ message: 'Not found' })
+  try {
+    const { teams } = req.body
+    if (!Array.isArray(teams) || teams.length > 1000) return res.status(400).json({ message: 'teams must be an array of at most 1000' })
+    const contest = await Contest.findOne({ contestCode: req.params.contestId })
+    if (!contest) return res.status(404).json({ message: 'Contest not found' })
+    if (contest.status !== ContestStatusEnum.running) return res.status(409).json({ message: 'Start the contest before simulation' })
+    const rows = teams.map((t: any) => ({ name: String(t.name), password: String(t.password), members: t.members || [], status: 'online' }))
+    const result = await Contest.findOneAndUpdate({ _id: contest._id }, { $push: { participants: { $each: rows } } }, { new: true })
+    const inserted = result!.participants.slice(-rows.length).map((p: any) => ({ _id: p._id, name: p.name }))
+    try { getIo().to(`admin_${contest.contestCode}`).emit('participant_update') } catch {}
+    res.status(201).json({ participants: inserted })
+  } catch (error) { console.error(error); res.status(500).json({ message: 'Simulation seed failed' }) }
+})
+
+router.delete('/simulation/seed', async (req, res) => {
+  const key = process.env.SIMULATOR_KEY
+  if (!key || req.header('x-simulator-key') !== key) return res.status(404).json({ message: 'Not found' })
+  try {
+    const { participantIds } = req.body
+    if (!Array.isArray(participantIds) || participantIds.length > 1000) return res.status(400).json({ message: 'participantIds must be an array' })
+    const contest = await Contest.findOneAndUpdate({ contestCode: req.params.contestId }, { $pull: { participants: { _id: { $in: participantIds } } } })
+    if (!contest) return res.status(404).json({ message: 'Contest not found' })
+    try { getIo().to(`admin_${contest.contestCode}`).emit('participant_update') } catch {}
+    res.json({ removed: participantIds.length })
+  } catch (error) { console.error(error); res.status(500).json({ message: 'Simulation cleanup failed' }) }
+})
+
 type ContestParams = { contestId: string }
 
 // GET /contests/:contestId/participants
