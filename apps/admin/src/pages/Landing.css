@@ -363,3 +363,10 @@
 .lp-dl-link:hover {
   border-color: #ffffff;
 }
+
+.lp-os-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}

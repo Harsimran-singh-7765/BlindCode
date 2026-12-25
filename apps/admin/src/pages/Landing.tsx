@@ -205,19 +205,40 @@ export default function Landing() {
           </div>
           <div className="lp-steps">
             <div className="lp-step">
-              <div className="lp-step-num">WINDOWS · X64</div>
+              <div className="lp-os-head">
+                <div className="lp-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 4.5L10.2 3.3v8H2V4.5zm9.3-1.35L22 1.6v9.7H11.3V3.15zM2 12.7h8.2v8L2 19.5v-6.8zm9.3 0H22v9.7l-10.7-1.55V12.7z" />
+                  </svg>
+                </div>
+                <span className="lp-step-num" style={{ marginBottom: 0 }}>WINDOWS · X64</span>
+              </div>
               <h3>Installer (.msi / .exe)</h3>
               <p>Native WebView2 desktop client (~8 MB). Enforces fullscreen kiosk lock and supports C &amp; C++.</p>
               <a className="lp-dl-link" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download for Windows →</a>
             </div>
             <div className="lp-step">
-              <div className="lp-step-num">LINUX · X64</div>
+              <div className="lp-os-head">
+                <div className="lp-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.5 2c-2.1 0-3.3 1.7-3.3 4.3 0 1 .2 2 .2 2.8-.9 1.3-2.5 3.6-2.8 5.6-.3 1.6.1 2.9.9 3.6-.3.3-.8.6-1.2.8-.5.3-.5.9-.1 1.2.5.4 1.6.4 2.8.1.7-.2 1.3-.5 1.8-.3.5.2 1.1.3 1.7.3s1.2-.1 1.7-.3c.5-.2 1.1.1 1.8.3 1.2.3 2.3.3 2.8-.1.4-.3.4-.9-.1-1.2-.4-.2-.9-.5-1.2-.8.8-.7 1.2-2 .9-3.6-.3-2-1.9-4.3-2.8-5.6 0-.8.2-1.8.2-2.8C15.8 3.7 14.6 2 12.5 2zm-1.1 4.2a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2zm2.2 0a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2zm-1.1 1.7c.7 0 1.3.3 1.3.7s-.6.7-1.3.7-1.3-.3-1.3-.7.6-.7 1.3-.7zm0 2.5c1.7 0 3 2.3 3 4.6 0 1.8-.9 3.1-3 3.1s-3-1.3-3-3.1c0-2.3 1.3-4.6 3-4.6z" />
+                  </svg>
+                </div>
+                <span className="lp-step-num" style={{ marginBottom: 0 }}>LINUX · X64</span>
+              </div>
               <h3>AppImage / .deb</h3>
               <p>Lightweight native WebKitGTK binary built with Tauri v1. Ready for lab machines and laptops.</p>
               <a className="lp-dl-link" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download for Linux →</a>
             </div>
             <div className="lp-step">
-              <div className="lp-step-num">MACOS · UNIVERSAL</div>
+              <div className="lp-os-head">
+                <div className="lp-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.36 12.84c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.46-1.6-2.99-1.62-1.27-.13-2.49.75-3.13.75-.65 0-1.65-.73-2.71-.71-1.4.02-2.68.81-3.4 2.06-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.02 2.51-2.02.79-1.16 1.12-2.28 1.14-2.34-.03-.01-2.18-.84-2.21-3.35zM14.3 6.72c.57-.69.96-1.66.85-2.62-.82.03-1.82.55-2.41 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.86-.47 2.43-1.16z" />
+                  </svg>
+                </div>
+                <span className="lp-step-num" style={{ marginBottom: 0 }}>MACOS · UNIVERSAL</span>
+              </div>
               <h3>Disk Image (.dmg)</h3>
               <p>Uses native WKWebView with zero Chromium bloat. Grab the latest release build from GitHub.</p>
               <a className="lp-dl-link" href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">Download for macOS →</a>
