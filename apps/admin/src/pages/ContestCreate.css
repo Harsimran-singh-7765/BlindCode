@@ -40,15 +40,14 @@
 }
 
 .cc-back-btn:hover {
-  border-color: #6c63ff;
-  color: #6c63ff;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .cc-logo-mark {
   width: 28px;
   height: 28px;
-  background: #6c63ff;
-  color: #fff;
+  background: #ffffff; color: #000000;
   font-weight: 800;
   font-size: 0.7rem;
   display: flex;
@@ -104,9 +103,9 @@
 }
 
 .cc-step-active .cc-step-num {
-  background: #6c63ff;
-  border-color: #6c63ff;
-  color: #fff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .cc-step-label {
@@ -127,7 +126,7 @@
 }
 
 .cc-step-line-active {
-  background: #6c63ff;
+  background: #ffffff;
 }
 
 /* ── Main ── */
@@ -187,7 +186,7 @@
 }
 
 .cc-input:focus {
-  border-color: #6c63ff;
+  border-color: #ffffff;
 }
 
 .cc-input::placeholder {
@@ -198,7 +197,7 @@
 .cc-duration-display {
   font-size: 2rem;
   font-weight: 700;
-  color: #6c63ff;
+  color: #ffffff;
   margin-bottom: 1rem;
 }
 
@@ -222,20 +221,20 @@
 }
 
 .cc-duration-pill:hover {
-  border-color: #6c63ff;
-  color: #6c63ff;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .cc-duration-active {
-  background: #6c63ff22;
-  border-color: #6c63ff;
-  color: #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+  color: #ffffff;
   font-weight: 700;
 }
 
 .cc-slider {
   width: 100%;
-  accent-color: #6c63ff;
+  accent-color: #ffffff;
   cursor: pointer;
 }
 
@@ -255,8 +254,7 @@
 }
 
 .cc-btn-primary {
-  background: #6c63ff;
-  color: #fff;
+  background: #ffffff; color: #000000;
   border: none;
   padding: 10px 24px;
   border-radius: 6px;
@@ -318,7 +316,7 @@
 .cc-add-problem-link {
   background: none;
   border: none;
-  color: #6c63ff;
+  color: #ffffff;
   font-size: 0.75rem;
   cursor: pointer;
   font-family: inherit;
@@ -352,7 +350,7 @@
 }
 
 .cc-search:focus {
-  border-color: #6c63ff;
+  border-color: #ffffff;
 }
 
 .cc-search::placeholder {
@@ -382,9 +380,9 @@
 }
 
 .cc-diff-active {
-  background: #6c63ff22;
-  border-color: #6c63ff;
-  color: #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 /* Problem list */
@@ -412,12 +410,12 @@
 }
 
 .cc-problem-selected {
-  background: #6c63ff0d;
-  border-left: 2px solid #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 2px solid #ffffff;
 }
 
 .cc-problem-selected:hover {
-  background: #6c63ff18;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .cc-checkbox {
@@ -435,8 +433,9 @@
 }
 
 .cc-checkbox-checked {
-  background: #6c63ff;
-  border-color: #6c63ff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .cc-problem-info {
@@ -459,9 +458,9 @@
 .cc-problem-code {
   font-size: 0.65rem;
   font-weight: 700;
-  color: #6c63ff;
-  background: rgba(108,99,255,0.1);
-  border: 1px solid rgba(108,99,255,0.25);
+  color: #ffffff;
+  background: rgba(255, 255, 255, );
+  border: 1px solid rgba(255, 255, 255, );
   padding: 1px 6px;
   border-radius: 3px;
   font-family: monospace;
@@ -532,8 +531,7 @@
 }
 
 .cc-summary-count {
-  background: #6c63ff;
-  color: #fff;
+  background: #ffffff; color: #000000;
   font-size: 0.6rem;
   font-weight: 700;
   padding: 1px 6px;

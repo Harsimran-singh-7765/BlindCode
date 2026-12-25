@@ -14,8 +14,8 @@
   --text: #e8e8f0;
   --text-2: #9090a8;
   --text-3: #5a5a72;
-  --accent: #6c63ff;
-  --accent-dim: #6c63ff22;
+  --accent: #ffffff;
+  --accent-dim: rgba(255, 255, 255, 0.08);
   --running: #22c55e;
   --running-dim: #22c55e18;
   --ended: #9090a8;
@@ -34,8 +34,8 @@
   --text: #1a1a2e;
   --text-2: #555570;
   --text-3: #9090a8;
-  --accent: #5b52e0;
-  --accent-dim: #5b52e018;
+  --accent: #ffffff;
+  --accent-dim: rgba(255, 255, 255, 0.08);
   --running: #16a34a;
   --running-dim: #16a34a18;
   --ended: #666680;

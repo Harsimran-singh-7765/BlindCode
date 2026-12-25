@@ -38,15 +38,14 @@
 }
 
 .lobby-back-btn:hover {
-  border-color: #6c63ff;
-  color: #6c63ff;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .lobby-logo-mark {
   width: 32px;
   height: 32px;
-  background: #6c63ff;
-  color: #fff;
+  background: #ffffff; color: #000000;
   font-weight: 800;
   font-size: 0.75rem;
   display: flex;
@@ -112,7 +111,7 @@
 .lobby-code {
   font-size: 3.5rem;
   font-weight: 800;
-  color: #6c63ff;
+  color: #ffffff;
   letter-spacing: 6px;
   line-height: 1;
   margin-bottom: 0.75rem;
@@ -127,9 +126,9 @@
 }
 
 .lobby-copy-btn {
-  background: #6c63ff22;
-  border: 1px solid #6c63ff;
-  color: #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #ffffff;
+  color: #ffffff;
   padding: 8px 20px;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -141,7 +140,7 @@
 }
 
 .lobby-copy-btn:hover {
-  background: #6c63ff33;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .lobby-divider {
@@ -204,7 +203,7 @@
 }
 
 .lobby-participants-list::-webkit-scrollbar-thumb:hover {
-  background: #6c63ff55;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* Participants panel */
@@ -313,7 +312,7 @@
   }
 
   40% {
-    background: #6c63ff;
+    background: #ffffff;
   }
 }
 
@@ -457,7 +456,7 @@
 }
 
 .manual-add-input:focus {
-  border-color: #6c63ff;
+  border-color: #ffffff;
 }
 
 .manual-add-input::placeholder {
@@ -465,9 +464,9 @@
 }
 
 .manual-add-btn {
-  background: #6c63ff22;
-  border: 1px solid #6c63ff;
-  color: #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #ffffff;
+  color: #ffffff;
   padding: 8px 14px;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -479,7 +478,7 @@
 }
 
 .manual-add-btn:hover {
-  background: #6c63ff33;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .manual-add-error {
@@ -501,9 +500,9 @@
 
 .upload-csv-btn {
   flex: 1;
-  background: #6c63ff22;
-  border: 1px dashed #6c63ff;
-  color: #6c63ff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed #ffffff;
+  color: #ffffff;
   padding: 8px 14px;
   border-radius: 6px;
   font-size: 0.78rem;
@@ -514,7 +513,7 @@
 }
 
 .upload-csv-btn:hover {
-  background: #6c63ff33;
+  background: rgba(255, 255, 255, 0.08);
   border-style: solid;
 }
 
@@ -537,7 +536,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #6c63ff15;
+  background: rgba(255, 255, 255, 0.08);
   padding: 4px 8px;
   border-radius: 6px;
   flex-shrink: 0;
@@ -545,7 +544,7 @@
 
 .lobby-participant-pass {
   font-size: 0.75rem;
-  color: #6c63ff;
+  color: #ffffff;
   letter-spacing: 1.5px;
   min-width: 60px;
   text-align: center;
@@ -660,7 +659,7 @@
 }
 
 .modal-input-group input:focus {
-  border-color: #6c63ff;
+  border-color: #ffffff;
   outline: none;
 }
 
