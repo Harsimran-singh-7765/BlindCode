@@ -16,6 +16,7 @@
         "all": true,
         "scope": [
           "http://15.207.71.163:8080/*",
+          "https://blindcode-7tek.onrender.com/*",
           "https://api.blindcode.xyz/*",
           "https://api-production-cf11.up.railway.app/*",
           "http://localhost:4000/*"
@@ -62,7 +63,7 @@
       }
     },
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' http://15.207.71.163:8080 https://api.blindcode.xyz https://api-production-cf11.up.railway.app http://localhost:4000; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https://cdn.jsdelivr.net; worker-src 'self' blob:;"
+      "csp": "default-src 'self'; connect-src 'self' http://15.207.71.163:8080 https://blindcode-7tek.onrender.com wss://blindcode-7tek.onrender.com https://api.blindcode.xyz https://api-production-cf11.up.railway.app http://localhost:4000; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https://cdn.jsdelivr.net; worker-src 'self' blob:;"
     },
     "updater": {
       "active": false

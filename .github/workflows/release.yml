@@ -63,7 +63,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_TAURI_ENV: ${{ secrets.VITE_TAURI_ENV || 'CLOUD' }}
           VITE_TAURI_BACKEND_URL_LOCAL: 'http://localhost:4000'
-          VITE_TAURI_BACKEND_URL_CLOUD: ${{ secrets.VITE_TAURI_BACKEND_URL_CLOUD }}
+          VITE_TAURI_BACKEND_URL_CLOUD: ${{ secrets.VITE_TAURI_BACKEND_URL_CLOUD || 'https://blindcode-7tek.onrender.com' }}
           VITE_TAURI_CODE_EXEC_URL: ${{ secrets.VITE_TAURI_CODE_EXEC_URL || 'http://15.207.71.163:8080/api/v2/execute' }}
         with:
           projectPath: apps/desktop
