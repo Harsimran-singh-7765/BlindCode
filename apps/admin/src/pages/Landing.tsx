@@ -105,6 +105,7 @@ export default function Landing() {
 
           <nav className="lp-links" aria-label="Primary">
             <a href="#features">Features</a>
+            <a href="#benchmarks">Benchmarks</a>
             <a href="#download">Download</a>
             <a href="#architecture">Workflow</a>
           </nav>
@@ -170,6 +171,77 @@ export default function Landing() {
               </article>
             ))}
           </div>
+        </section>
+
+        {/* Verified Load Test Benchmarks */}
+        <section id="benchmarks" className="lp-section">
+          <div className="lp-section-head">
+            <span className="lp-eyebrow">VERIFIED LOAD TEST · 2026-12-25</span>
+            <h2 className="lp-h2">Tested at 100 concurrent teams.</h2>
+          </div>
+
+          <div className="lp-bench-grid">
+            <div className="lp-bench-stat">
+              <div className="lp-bench-val">100%</div>
+              <div className="lp-bench-lbl">Success rate · 333 / 333 calls</div>
+            </div>
+            <div className="lp-bench-stat">
+              <div className="lp-bench-val">0</div>
+              <div className="lp-bench-lbl">Failures across 30s load run</div>
+            </div>
+            <div className="lp-bench-stat">
+              <div className="lp-bench-val">508.9ms</div>
+              <div className="lp-bench-lbl">Heartbeat p50 latency</div>
+            </div>
+            <div className="lp-bench-stat">
+              <div className="lp-bench-val">100/100</div>
+              <div className="lp-bench-lbl">Solved visible on leaderboard</div>
+            </div>
+          </div>
+
+          <div className="lp-table-wrap">
+            <table className="lp-table">
+              <thead>
+                <tr>
+                  <th>Endpoint Workload</th>
+                  <th>Calls</th>
+                  <th>p50</th>
+                  <th>p95</th>
+                  <th>p99</th>
+                  <th>Failures</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Heartbeat (status sync)</td>
+                  <td>165</td>
+                  <td>508.9 ms</td>
+                  <td>789.9 ms</td>
+                  <td>1,677.5 ms</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Submission (score recalc)</td>
+                  <td>165</td>
+                  <td>1,314.9 ms</td>
+                  <td>1,550.4 ms</td>
+                  <td>2,705.0 ms</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>Leaderboard read (100 rows)</td>
+                  <td>1</td>
+                  <td>986.0 ms</td>
+                  <td>986.0 ms</td>
+                  <td>986.0 ms</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="lp-bench-note">
+            Run <code>LOAD-my329tli-96a3e</code> · 100 participants · concurrency 10 · 30s sustained window · live Render API + MongoDB Atlas.
+          </p>
         </section>
 
         {/* Minimal Workflow Strip */}
