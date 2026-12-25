@@ -17,6 +17,14 @@ export const initSocket = (httpServer: HttpServer) => {
   io.on('connection', (socket) => {
     console.log('Socket connected:', socket.id);
 
+    // Admin joins room to receive real-time participant & contest updates
+    socket.on('admin_join', ({ contestId }) => {
+      if (contestId) {
+        socket.join(`admin_${contestId}`);
+        console.log(`Admin joined room admin_${contestId}`);
+      }
+    });
+
 
 
     // ✨ BULLETPROOF SOCKET: Admin directly ends contest (No Race Conditions)
