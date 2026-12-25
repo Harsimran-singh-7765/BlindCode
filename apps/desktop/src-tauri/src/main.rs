@@ -9,9 +9,7 @@ use tokio::process::Command;
 use tokio::time::{timeout, Duration};
 use tokio::io::AsyncWriteExt;
 
-// ✨ Import Windows-specific extension for hiding console windows
-#[cfg(target_os = "windows")]
-
+// Execution result returned to the frontend via Tauri IPC
 #[derive(serde::Serialize)]
 pub struct ExecutionResult {
     output: String,
@@ -21,6 +19,7 @@ pub struct ExecutionResult {
 }
 
 // Windows constant to prevent console window flashing
+#[cfg(target_os = "windows")]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
 #[tauri::command]
